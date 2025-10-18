@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>No virtualización — Servidor físico — Virtualización</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">VZ</div>
+      <div>
+        <h1>No virtualización — Servidor físico</h1>
+        <div class="note">Guía ilustrativa sobre opciones de despliegue en servidor</div>
+      </div>
+    </header>
+
+    <div class="grid" style="margin-top:18px">
+      <nav class="card">
+  <div class="menu-section">
+    <div class="toggle" role="button" tabindex="0"><a class="link" href="index.html">Inicio</a><span>▾</span></div>
+  </div>
+
+  <div class="menu-section">
+    <div class="toggle"><a class="link" href="physical.html">No virtualización (Servidor físico)</a><span>▾</span></div>
+    <ul class="sublist sub">
+      <li><a class="link" href="physical_wordpress.html">Ejemplo: Desplegar WordPress</a></li>
+    </ul>
+  </div>
+
+  <div class="menu-section">
+    <div class="toggle"><a class="link" href="vm.html">Máquinas Virtuales</a><span>▾</span></div>
+    <ul class="sublist sub">
+      <li><a class="link" href="vm_wordpress.html">Ejemplo: Desplegar WordPress</a></li>
+    </ul>
+  </div>
+
+  <div class="menu-section">
+    <div class="toggle"><a class="link" href="containers.html">Contenedores</a><span>▾</span></div>
+    <ul class="sublist sub">
+      <li><a class="link" href="containers_wordpress.html">Ejemplo: Desplegar WordPress</a></li>
+    </ul>
+  </div>
+
+  <div class="footer">Sitio demo: HTML, CSS y JavaScript<br>Arquitectura de despliegue</div>
+</nav>
+
+      <main class="card">
+        
+<h2>No virtualización — Servidor físico</h2>
+<p>Con el modelo tradicional se instala la aplicación directamente sobre el sistema operativo del servidor físico.</p>
+
+<h3>Ventajas</h3>
+<ul>
+  <li>Máximo rendimiento para aplicaciones que necesitan acceso completo al hardware.</li>
+  <li>Menor sobrecarga de virtualización.</li>
+  <li>Simplicidad en entornos muy controlados.</li>
+</ul>
+
+<h3>Inconvenientes</h3>
+<ul>
+  <li>Escalado y aislamiento limitados: una aplicación puede afectar a todo el servidor.</li>
+  <li>Gestión de dependencias más complicada si hay múltiples aplicaciones.</li>
+  <li>Falta de portabilidad entre servidores.</li>
+</ul>
+
+<p class="note">A continuación tienes un ejemplo paso a paso para desplegar WordPress en un servidor físico.</p>
+
+      </main>
+    </div>
+
+    <footer class="footer">Generado automáticamente — contenido educativo</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

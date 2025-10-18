@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>WordPress en contenedores — Virtualización</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">VZ</div>
+      <div>
+        <h1>WordPress en contenedores</h1>
+        <div class="note">Guía ilustrativa sobre opciones de despliegue en servidor</div>
+      </div>
+    </header>
+
+    <div class="grid" style="margin-top:18px">
+      <nav class="card">
+  <div class="menu-section">
+    <div class="toggle" role="button" tabindex="0"><a class="link" href="index.html">Inicio</a><span>▾</span></div>
+  </div>
+
+  <div class="menu-section">
+    <div class="toggle"><a class="link" href="physical.html">No virtualización (Servidor físico)</a><span>▾</span></div>
+    <ul class="sublist sub">
+      <li><a class="link" href="physical_wordpress.html">Ejemplo: Desplegar WordPress</a></li>
+    </ul>
+  </div>
+
+  <div class="menu-section">
+    <div class="toggle"><a class="link" href="vm.html">Máquinas Virtuales</a><span>▾</span></div>
+    <ul class="sublist sub">
+      <li><a class="link" href="vm_wordpress.html">Ejemplo: Desplegar WordPress</a></li>
+    </ul>
+  </div>
+
+  <div class="menu-section">
+    <div class="toggle"><a class="link" href="containers.html">Contenedores</a><span>▾</span></div>
+    <ul class="sublist sub">
+      <li><a class="link" href="containers_wordpress.html">Ejemplo: Desplegar WordPress</a></li>
+    </ul>
+  </div>
+
+  <div class="footer">Sitio demo: HTML, CSS y JavaScript<br>Arquitectura de despliegue</div>
+</nav>
+
+      <main class="card">
+        
+<h2>Ejemplo: Desplegar WordPress con contenedores (Docker Compose)</h2>
+<p>A continuación un ejemplo de <code>docker-compose.yml</code> mínimo:</p>
+<div class="code">
+version: '3.8'<br>
+services:<br>
+  db:<br>
+    image: mariadb:10.6<br>
+    volumes:<br>
+      - db_data:/var/lib/mysql<br>
+    environment:<br>
+      - MYSQL_ROOT_PASSWORD=example<br>
+      - MYSQL_DATABASE=wordpress<br>
+      - MYSQL_USER=wpuser<br>
+      - MYSQL_PASSWORD=example<br>
+  wordpress:<br>
+    image: wordpress:6.2-php8.1-fpm<br>
+    ports:<br>
+      - '8080:80'<br>
+    environment:<br>
+      - WORDPRESS_DB_HOST=db:3306<br>
+      - WORDPRESS_DB_USER=wpuser<br>
+      - WORDPRESS_DB_PASSWORD=example<br>
+    depends_on:<br>
+      - db<br>
+volumes:<br>
+  db_data:
+</div>
+
+<p class="note">En producción usar un orquestador y volúmenes gestionados, y ajustar usuarios/contraseñas.</p>
+
+      </main>
+    </div>
+
+    <footer class="footer">Generado automáticamente — contenido educativo</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

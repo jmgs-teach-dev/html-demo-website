@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Máquinas Virtuales — Virtualización</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">VZ</div>
+      <div>
+        <h1>Máquinas Virtuales</h1>
+        <div class="note">Guía ilustrativa sobre opciones de despliegue en servidor</div>
+      </div>
+    </header>
+
+    <div class="grid" style="margin-top:18px">
+      <nav class="card">
+  <div class="menu-section">
+    <div class="toggle" role="button" tabindex="0"><a class="link" href="index.html">Inicio</a><span>▾</span></div>
+  </div>
+
+  <div class="menu-section">
+    <div class="toggle"><a class="link" href="physical.html">No virtualización (Servidor físico)</a><span>▾</span></div>
+    <ul class="sublist sub">
+      <li><a class="link" href="physical_wordpress.html">Ejemplo: Desplegar WordPress</a></li>
+    </ul>
+  </div>
+
+  <div class="menu-section">
+    <div class="toggle"><a class="link" href="vm.html">Máquinas Virtuales</a><span>▾</span></div>
+    <ul class="sublist sub">
+      <li><a class="link" href="vm_wordpress.html">Ejemplo: Desplegar WordPress</a></li>
+    </ul>
+  </div>
+
+  <div class="menu-section">
+    <div class="toggle"><a class="link" href="containers.html">Contenedores</a><span>▾</span></div>
+    <ul class="sublist sub">
+      <li><a class="link" href="containers_wordpress.html">Ejemplo: Desplegar WordPress</a></li>
+    </ul>
+  </div>
+
+  <div class="footer">Sitio demo: HTML, CSS y JavaScript<br>Arquitectura de despliegue</div>
+</nav>
+
+      <main class="card">
+        
+<h2>Máquinas Virtuales (VM)</h2>
+<p>Las VMs virtualizan el hardware completo y permiten ejecutar sistemas operativos completos sobre un hipervisor.</p>
+
+<h3>Ventajas</h3>
+<ul>
+  <li>Excelente aislamiento entre instancias.</li>
+  <li>Compatibilidad con sistemas operativos distintos.</li>
+  <li>Facilita snapshots, migraciones en frío/vivo y backups a nivel de VM.</li>
+</ul>
+
+<h3>Inconvenientes</h3>
+<ul>
+  <li>Mayor sobrecarga de recursos frente a contenedores.</li>
+  <li>Arranque más lento en general.</li>
+  <li>Requiere gestión del hipervisor y de las imágenes.</li>
+</ul>
+
+<p class="note">Ejemplo de despliegue de WordPress dentro de una VM.</p>
+
+      </main>
+    </div>
+
+    <footer class="footer">Generado automáticamente — contenido educativo</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

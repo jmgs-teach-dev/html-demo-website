@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Contenedores — Virtualización</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">VZ</div>
+      <div>
+        <h1>Contenedores</h1>
+        <div class="note">Guía ilustrativa sobre opciones de despliegue en servidor</div>
+      </div>
+    </header>
+
+    <div class="grid" style="margin-top:18px">
+      <nav class="card">
+  <div class="menu-section">
+    <div class="toggle" role="button" tabindex="0"><a class="link" href="index.html">Inicio</a><span>▾</span></div>
+  </div>
+
+  <div class="menu-section">
+    <div class="toggle"><a class="link" href="physical.html">No virtualización (Servidor físico)</a><span>▾</span></div>
+    <ul class="sublist sub">
+      <li><a class="link" href="physical_wordpress.html">Ejemplo: Desplegar WordPress</a></li>
+    </ul>
+  </div>
+
+  <div class="menu-section">
+    <div class="toggle"><a class="link" href="vm.html">Máquinas Virtuales</a><span>▾</span></div>
+    <ul class="sublist sub">
+      <li><a class="link" href="vm_wordpress.html">Ejemplo: Desplegar WordPress</a></li>
+    </ul>
+  </div>
+
+  <div class="menu-section">
+    <div class="toggle"><a class="link" href="containers.html">Contenedores</a><span>▾</span></div>
+    <ul class="sublist sub">
+      <li><a class="link" href="containers_wordpress.html">Ejemplo: Desplegar WordPress</a></li>
+    </ul>
+  </div>
+
+  <div class="footer">Sitio demo: HTML, CSS y JavaScript<br>Arquitectura de despliegue</div>
+</nav>
+
+      <main class="card">
+        
+<h2>Contenedores</h2>
+<p>Los contenedores comparten el kernel del host pero aíslan procesos y dependencias usando namespaces y cgroups.</p>
+
+<h3>Ventajas</h3>
+<ul>
+  <li>Ligereza y arranque rápido.</li>
+  <li>Alta portabilidad: el contenedor incluye dependencias.</li>
+  <li>Excelente para microservicios y despliegue continuo.</li>
+</ul>
+
+<h3>Inconvenientes</h3>
+<ul>
+  <li>Menor aislamiento que una VM a nivel de kernel.</li>
+  <li>Requiere gestión de imágenes y orquestadores para producción (Kubernetes, Docker Swarm).</li>
+  <li>Posibles problemas de seguridad si el host está comprometido.</li>
+</ul>
+
+<p class="note">Ejemplo con Docker Compose para desplegar WordPress.</p>
+
+      </main>
+    </div>
+
+    <footer class="footer">Generado automáticamente — contenido educativo</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>WordPress en VM — Virtualización</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">VZ</div>
+      <div>
+        <h1>WordPress en VM</h1>
+        <div class="note">Guía ilustrativa sobre opciones de despliegue en servidor</div>
+      </div>
+    </header>
+
+    <div class="grid" style="margin-top:18px">
+      <nav class="card">
+  <div class="menu-section">
+    <div class="toggle" role="button" tabindex="0"><a class="link" href="index.html">Inicio</a><span>▾</span></div>
+  </div>
+
+  <div class="menu-section">
+    <div class="toggle"><a class="link" href="physical.html">No virtualización (Servidor físico)</a><span>▾</span></div>
+    <ul class="sublist sub">
+      <li><a class="link" href="physical_wordpress.html">Ejemplo: Desplegar WordPress</a></li>
+    </ul>
+  </div>
+
+  <div class="menu-section">
+    <div class="toggle"><a class="link" href="vm.html">Máquinas Virtuales</a><span>▾</span></div>
+    <ul class="sublist sub">
+      <li><a class="link" href="vm_wordpress.html">Ejemplo: Desplegar WordPress</a></li>
+    </ul>
+  </div>
+
+  <div class="menu-section">
+    <div class="toggle"><a class="link" href="containers.html">Contenedores</a><span>▾</span></div>
+    <ul class="sublist sub">
+      <li><a class="link" href="containers_wordpress.html">Ejemplo: Desplegar WordPress</a></li>
+    </ul>
+  </div>
+
+  <div class="footer">Sitio demo: HTML, CSS y JavaScript<br>Arquitectura de despliegue</div>
+</nav>
+
+      <main class="card">
+        
+<h2>Ejemplo: Desplegar WordPress en una VM</h2>
+<ol>
+  <li>Crear una VM con tu hipervisor (KVM, VMware, Hyper-V).</li>
+  <li>Instalar el sistema operativo y paquetes web (Nginx/Apache, PHP, MariaDB).</li>
+  <li>Seguir pasos similares al despliegue en servidor físico dentro de la VM.</li>
+  <li>Usar snapshots para respaldo y escalado clonando imágenes.</li>
+</ol>
+
+<div class="code">
+# Resumen de pasos<br>
+1) Provisionar VM -> 2) Instalar SO -> 3) Instalar LAMP/LEMP -> 4) Instalar WordPress -> 5) Crear snapshot
+</div>
+
+<p class="note">Las VMs son una opción intermedia cuando necesitas aislamiento y compatibilidad completa del SO.</p>
+
+      </main>
+    </div>
+
+    <footer class="footer">Generado automáticamente — contenido educativo</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

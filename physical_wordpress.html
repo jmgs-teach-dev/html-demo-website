@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>WordPress en servidor físico — Virtualización</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">VZ</div>
+      <div>
+        <h1>WordPress en servidor físico</h1>
+        <div class="note">Guía ilustrativa sobre opciones de despliegue en servidor</div>
+      </div>
+    </header>
+
+    <div class="grid" style="margin-top:18px">
+      <nav class="card">
+  <div class="menu-section">
+    <div class="toggle" role="button" tabindex="0"><a class="link" href="index.html">Inicio</a><span>▾</span></div>
+  </div>
+
+  <div class="menu-section">
+    <div class="toggle"><a class="link" href="physical.html">No virtualización (Servidor físico)</a><span>▾</span></div>
+    <ul class="sublist sub">
+      <li><a class="link" href="physical_wordpress.html">Ejemplo: Desplegar WordPress</a></li>
+    </ul>
+  </div>
+
+  <div class="menu-section">
+    <div class="toggle"><a class="link" href="vm.html">Máquinas Virtuales</a><span>▾</span></div>
+    <ul class="sublist sub">
+      <li><a class="link" href="vm_wordpress.html">Ejemplo: Desplegar WordPress</a></li>
+    </ul>
+  </div>
+
+  <div class="menu-section">
+    <div class="toggle"><a class="link" href="containers.html">Contenedores</a><span>▾</span></div>
+    <ul class="sublist sub">
+      <li><a class="link" href="containers_wordpress.html">Ejemplo: Desplegar WordPress</a></li>
+    </ul>
+  </div>
+
+  <div class="footer">Sitio demo: HTML, CSS y JavaScript<br>Arquitectura de despliegue</div>
+</nav>
+
+      <main class="card">
+        
+<h2>Ejemplo: Desplegar WordPress en servidor físico</h2>
+<ol>
+  <li>Instalar un servidor web (Apache/Nginx), PHP y MariaDB/PostgreSQL.</li>
+  <li>Crear la base de datos y el usuario en el gestor de bases de datos.</li>
+  <li>Descargar WordPress y colocar los archivos en el directorio web.</li>
+  <li>Configurar permisos y ajustar php.ini (memory_limit, upload_max_filesize).</li>
+  <li>Configurar el virtual host en Apache/Nginx y reiniciar el servicio.</li>
+  <li>Acceder al instalador web de WordPress y completar la instalación.</li>
+</ol>
+
+<div class="code">
+# Comandos ejemplo (Debian/Ubuntu)<br>
+sudo apt update && sudo apt install -y nginx php-fpm php-mysql mariadb-server unzip<br>
+sudo systemctl enable --now nginx mariadb<br>
+sudo mysql -e "CREATE DATABASE wordpress; CREATE USER 'wpuser'@'localhost' IDENTIFIED BY 'tu_password'; GRANT ALL PRIVILEGES ON wordpress.* TO 'wpuser'@'localhost'; FLUSH PRIVILEGES;"<br>
+wget https://wordpress.org/latest.zip && unzip latest.zip -d /var/www/html/<br>
+sudo chown -R www-data:www-data /var/www/html/wordpress
+</div>
+
+<p class="note">Este despliegue es simple pero carece del aislamiento y portabilidad que ofrecen VMs y contenedores.</p>
+
+      </main>
+    </div>
+
+    <footer class="footer">Generado automáticamente — contenido educativo</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
